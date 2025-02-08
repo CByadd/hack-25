@@ -5,6 +5,10 @@ import Landing from './pages/landing';
 import Login from './pages/login';
 import Studentdashboard from './pages/studentdashboard';
 import Teacherdashboard from './pages/teacherdashboard';
+import MCQs from './pages/MCQs';
+import Mcqsr from './pages/Mcqsr';
+import QuizApp from './pages/QuizApp';
+import Acheivment from './pages/Acheivment';
 
 function App() {
   const [count, setCount] = useState(0);
@@ -17,6 +21,10 @@ function App() {
         <Route path="/login" element={<Login/>} />
         <Route path="/student" element={<Studentdashboard/> }/>
         <Route path="/teacher" element={<Teacherdashboard/> }/>
+        <Route path="/mcq" element={<MCQs/> }/>
+        <Route path="/mcqsr" element={<Mcqsr/> }/>
+        <Route path="/mcr" element={<QuizApp/> }/>
+        <Route path="/acheivment" element={<Acheivment/> }/>
       </Routes>
     </Router>
   );

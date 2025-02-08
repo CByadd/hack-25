@@ -1,0 +1,255 @@
+import React, { useState,useEffect } from "react";
+import Groq from "groq-sdk";
+
+const groq = new Groq({
+  apiKey: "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",
+  dangerouslyAllowBrowser: true,
+});
+
+const QuizApp = () => {
+  const [topic, setTopic] = useState("");
+  const [grade, setGrade] = useState("9th");
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [quizEnded, setQuizEnded] = useState(false);
+  const [quizStarted, setQuizStarted] = useState(false);
+  const [askedQuestions, setAskedQuestions] = useState(new Set());
+  const [score, setScore] = useState(0); // New state to track correct answers
+  const [showBreakReminder, setShowBreakReminder] = useState(false);
+  const [quizStartTime, setQuizStartTime] = useState(null);
+
+  useEffect(() => {
+    if (quizStarted) {
+      setQuizStartTime(Date.now());
+      const timer = setTimeout(() => {
+        setShowBreakReminder(true);
+      }, .1 * 60 * 1000); // 13 minutes
+
+      return () => clearTimeout(timer);
+    }
+  }, [quizStarted]);
+
+  const closeModal = () => {
+    setShowBreakReminder(false);
+    setQuizStartTime(Date.now()); // Reset the timer when dismissed
+  };
+  const fetchQuestion = async (retryCount = 0) => {
+    if (!topic.trim()) {
+      setFeedback("⚠️ Please enter a valid topic!");
+      return;
+    }
+
+    if (retryCount > 5) {
+      setFeedback("⚠️ Unable to find a unique question. Try a different topic.");
+      return;
+    }
+
+    setLoading(true);
+    setFeedback("");
+
+    try {
+      const uniqueID = Math.random().toString(36).substring(7);
+
+      const response = await groq.chat.completions.create({
+        model: "gemma2-9b-it",
+        messages: [
+          { role: "system", content: "You are an AI quiz master." },
+          {
+            role: "user",
+            content: `Create a fresh and unique multiple-choice quiz question for a ${grade} grade student on the topic: "${topic}". 
+            Ensure the question difficulty aligns with ${grade} grade level.
+
+            - For 9th grade, keep questions basic and concept-driven.
+            - For 10th grade, introduce slight complexity.
+            - For 11th grade, focus on critical thinking.
+            - For 12th grade, introduce real-world applications.
+
+            The output should be **unique each time** and use this identifier: ${uniqueID}.
+
+            **Format:**
+            Question: <Your Question>
+            A. <Option 1>
+            B. <Option 2>
+            C. <Option 3>
+            D. <Option 4>
+            Correct Answer: <A/B/C/D>
+            Explanation: <Short Explanation>`,
+          },
+        ],
+      });
+
+      if (response.choices?.length) {
+        const responseText = response.choices[0].message.content;
+        const lines = responseText.split("\n").map((line) => line.trim());
+
+        const questionText = lines.find((line) => line.startsWith("Question:"))?.replace("Question:", "").trim();
+        const optionsArray = lines
+          .filter((line) => /^[A-D]\.\s/.test(line))
+          .map((line) => line.replace(/^[A-D]\.\s*/, "").trim());
+
+        const correctAnswerMatch = responseText.match(/Correct Answer:\s*([A-D])/);
+        const explanationMatch = responseText.match(/Explanation:\s*(.*)/);
+
+        if (questionText && optionsArray.length === 4 && correctAnswerMatch && explanationMatch) {
+          if (askedQuestions.has(questionText)) {
+            console.warn("Duplicate question detected! Retrying...");
+            fetchQuestion(retryCount + 1);
+            return;
+          }
+
+          const newQuestion = {
+            text: questionText,
+            options: optionsArray,
+            correctAnswer: correctAnswerMatch[1],
+            explanation: explanationMatch[1].trim(),
+            selectedAnswer: null,
+          };
+
+          setQuestions((prev) => [...prev, newQuestion]);
+          setAskedQuestions((prev) => new Set(prev).add(questionText));
+          setQuizStarted(true);
+        } else {
+          setFeedback("⚠️ Unexpected response format from API.");
+        }
+      } else {
+        setFeedback("⚠️ Unexpected response from API.");
+      }
+    } catch (error) {
+      console.error("Error fetching question:", error);
+      setFeedback("❌ Failed to fetch question. Check API credentials or try later.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAnswerClick = (index, choice) => {
+    setQuestions((prevQuestions) =>
+      prevQuestions.map((q, i) => {
+        if (i === index && q.selectedAnswer === null) {
+          if (choice === q.correctAnswer) setScore((prevScore) => prevScore + 1);
+          return { ...q, selectedAnswer: choice };
+        }
+        return q;
+      })
+    );
+  };
+
+  const endQuiz = () => {
+    setQuizEnded(true);
+    setFeedback("📌 Quiz Ended.");
+  };
+
+  return (
+    <div style={{ textAlign: "center", padding: "20px", maxWidth: "600px", margin: "auto", position: "relative" }}>
+      <h2>🧠 AI Quiz App</h2>
+
+      {showBreakReminder && (
+        <div style={{
+          position: "fixed", top: 0, left: 0, width: "100%", height: "100%",
+          backgroundColor: "rgba(0, 0, 0, 0.5)", display: "flex",
+          justifyContent: "center", alignItems: "center"
+        }}>
+          <div style={{ background: "white", padding: "20px", borderRadius: "10px", textAlign: "center" }}>
+            <h3>⏳ Take a Break!</h3>
+            <p>You've been attending the quiz for over 13 minutes. It's time to take a short break. 🚶‍♂️</p>
+            <button onClick={closeModal} style={{ padding: "10px", marginTop: "10px" }}>Okay</button>
+          </div>
+        </div>
+      )}
+
+      {/* Score Display in the top-right corner */}
+      <div style={{ position: "absolute", top: "10px", right: "10px", backgroundColor: "#f0f0f0", padding: "10px", borderRadius: "5px", fontSize: "16px" }}>
+        ✅ {score} / {questions.length} Correct
+      </div>
+
+      {!quizStarted && !quizEnded && (
+        <>
+          <label style={{ display: "block", marginBottom: "10px" }}>
+            Select Grade:
+            <select
+              value={grade}
+              onChange={(e) => setGrade(e.target.value)}
+              style={{ marginLeft: "10px", padding: "5px" }}
+            >
+              <option value="9th">9th</option>
+              <option value="10th">10th</option>
+              <option value="11th">11th</option>
+              <option value="12th">12th</option>
+            </select>
+          </label>
+
+          <input
+            type="text"
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+            placeholder="Enter quiz topic"
+            style={{ padding: "10px", marginBottom: "10px", width: "80%" }}
+          />
+          <button onClick={fetchQuestion} disabled={loading}>
+            {loading ? "Loading..." : "Start Quiz"}
+          </button>
+        </>
+      )}
+
+      {quizStarted && !quizEnded && (
+        <div>
+          {questions.map((q, index) => (
+            <div key={index} style={{ marginBottom: "30px", textAlign: "left" }}>
+              <h3>Q{index + 1}: {q.text}</h3>
+
+              <div>
+                {q.options.map((option, optIndex) => {
+                  const letter = String.fromCharCode(65 + optIndex);
+                  return (
+                    <p
+                      key={letter}
+                      onClick={() => handleAnswerClick(index, letter)}
+                      style={{
+                        cursor: "pointer",
+                        padding: "10px",
+                        margin: "5px auto",
+                        backgroundColor:
+                          q.selectedAnswer === letter
+                            ? letter === q.correctAnswer
+                              ? "lightgreen"
+                              : "lightcoral"
+                            : "#f0f0f0",
+                        border: "1px solid black",
+                        borderRadius: "5px",
+                      }}
+                    >
+                      {letter}. {option}
+                    </p>
+                  );
+                })}
+              </div>
+
+              {q.selectedAnswer && (
+                <p>
+                  {q.selectedAnswer === q.correctAnswer
+                    ? "✅ Correct!"
+                    : `❌ Incorrect. The correct answer is: ${q.correctAnswer}`}
+                </p>
+              )}
+              {q.selectedAnswer && q.explanation && (
+                <p>ℹ️ Explanation: {q.explanation}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {feedback && <p>{feedback}</p>}
+
+      {!quizEnded && quizStarted && (
+        <div style={{ marginTop: "20px" }}>
+          <button onClick={fetchQuestion}>Next Question</button>
+          <button onClick={endQuiz}>End Quiz</button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default QuizApp;
