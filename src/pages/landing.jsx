@@ -1,6 +1,11 @@
 import React from "react";
 import "./../styles/landing.css";
-import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useNavigate,
+} from "react-router-dom";
 
 function Landing() {
   const navigate = useNavigate();
@@ -16,11 +21,12 @@ function Landing() {
         </div>
         <div className="right-section">
           <div className="content">
-            <h1>Wellcome to our WONDERLEARN</h1>
+            <h1>Welcome to our WONDERLEARN</h1>
             <p>Inspiring Young Minds, One Lesson at a Time!</p>
             <div className="buttons">
-            <button className="login-btn" onClick={() => navigate("/login")}>Get Started</button>
-             
+              <button className="login-btn" onClick={() => navigate("/login")}>
+                Get Started
+              </button>
             </div>
           </div>
         </div>

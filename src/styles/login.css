@@ -1,4 +1,149 @@
+/* General Styles */
 body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Main Container */
+.container {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  transition: 0.3s;
+
+}
+
+/* Title */
+h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+/* Form Layout */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input Fields */
+.input {
+  padding: 12px;
+  margin: 5px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Button */
+.btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
+
+/* Error/Success Messages */
+.message {
+  margin-top: 10px;
+  font-size: 14px;
+  color: red;
+}
+
+/* Toggle between Login/Register */
+.toggle-text {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.toggle-btn:hover {
+  text-decoration: underline;
+}
+
+/* 🌟 Responsive Design - Remove Box on Mobile */
+@media screen and (max-width: 600px) {
+  .container {
+    width: 100%;
+    max-width: 90%;
+    box-shadow: none; /* Removes box shadow */
+    border-radius: 0; /* Removes rounded corners */
+    background: none; /* Removes white background */
+    margin-left: 1.5rem;
+    /* height: 100dvh; */
+    overflow: hidden;
+  }
+
+  .form {
+    background: white; /* Ensures form content stays visible */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .container {
+    padding: 0;
+    width: 100dvw;
+  }
+
+  .form {
+    padding: 0px;
+    
+  }
+
+  .btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+
+  .input {
+    padding: 10px;
+    font-size: 14px;
+    
+  }
+  
+  
+}
+
+/* body {
     font-family: Arial, sans-serif;
     background-color: #f4f4f4;
     display: flex;
@@ -81,4 +226,4 @@ body {
   .toggle-btn:hover {
     text-decoration: underline;
   }
-  
+   */
