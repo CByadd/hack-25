@@ -1,80 +1,88 @@
-import React from "react";
-import './../styles/Dashboard.css';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import "./../styles/Dashboard.css";
+
 const Dashboard = () => {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [quizzes, setQuizzes] = useState([]);
+  const [dopeCoins, setDopeCoins] = useState(0);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (!storedUser) {
+      navigate("/login");
+    } else {
+      const userData = JSON.parse(storedUser);
+      setUser(userData);
+      fetchUserData(userData.email);
+    }
+  }, [navigate]);
+
+  const fetchUserData = async (email) => {
+    try {
+      const response = await axios.post("http://localhost:5000/get-user", { email });
+      if (response.data.success) {
+        const userData = response.data.user;
+        setQuizzes(userData.quizzes);
+
+        // Calculate Dopecoins (1 correct answer = 10 Dopecoins)
+        const totalCoins = userData.quizzes.reduce((sum, quiz) => sum + quiz.correctAnswers * 10, 0);
+        setDopeCoins(totalCoins);
+
+        // Store full user details in localStorage for the QuizApp
+        localStorage.setItem("user", JSON.stringify(userData));
+      }
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+    }
+  };
+
+  const handleStartQuiz = () => {
+    navigate("/mcr");
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
+
+  if (!user) {
+    return <p>Loading...</p>;
+  }
+
   return (
     <div className="dashboard-container">
       <div className="dashboard-content">
         <header>
-          <h2>Welcome To Your Dashboard</h2>
-          <span className="date">8th July 2022, Friday</span>
+          <h2>Welcome, {user.username}!</h2>
+          <span className="date">{new Date().toDateString()}</span>
+          <button className="logout-btn" onClick={handleLogout}>Logout</button>
         </header>
-        <section className="banner">
-          <div className="banner-text">
-            <h3>Good Morning</h3>
-            <p>
-              You've learned <span>70%</span> of your goal this week! Keep it up and improve your results!
-            </p>
-          </div>
-          <div className="banner-image">
-          </div>
+
+        <section className="user-stats">
+          <h3>Total Dopecoins: {dopeCoins} 🪙</h3>
         </section>
-        <div className="progress-section">
-          <div className="latest-progress">
-            <h4>Latest Progress</h4>
-            <ul>
-              <li><span>Topic 1 - HTML</span> <div className="progress-bar html"></div> 18%</li>
-              <li><span>Topic 2 - CSS</span> <div className="progress-bar css"></div> 10%</li>
-              <li><span>Topic 3 - JavaScript</span> <div className="progress-bar js"></div> 35%</li>
-              <li><span>Topic 4 - Python</span> <div className="progress-bar python"></div> 10%</li>
-              <li><span>Topic 5 - Bootstrap</span> <div className="progress-bar bootstrap"></div> 45%</li>
-              <li><span>Topic 6 - React</span> <div className="progress-bar react"></div> 45%</li>
-            </ul>
-          </div>
 
-          <div className="study-time">
-            <h4>Time spent on Studying</h4>
-            <div className="bar-chart">
-              <div className="bar mon"></div>
-              <div className="bar tue"></div>
-              <div className="bar wed"></div>
-              <div className="bar thu"></div>
-              <div className="bar fri"></div>
-              <div className="bar sat"></div>
-              <div className="bar sun"></div>
-            </div>
-          </div>
-        </div>
+        <section className="quiz-history">
+          <h3>Quiz History</h3>
+          <ul>
+            {quizzes.length > 0 ? (
+              quizzes.map((quiz, index) => (
+                <li key={index}>
+                  <span>{quiz.topic}</span> - 
+                  <span> {quiz.correctAnswers} Correct Answers</span> - 
+                  <span> {new Date(quiz.date).toLocaleDateString()}</span>
+                </li>
+              ))
+            ) : (
+              <p>No quizzes attempted yet.</p>
+            )}
+          </ul>
+        </section>
 
-        {/* User Profile */}
-        <aside className="user-profile">
-          {/* <img src={profilePic} alt="Profile" className="profile-pic" /> */}
-          <h3>Akinbohun Ifedayo</h3>
-          <p>Student</p>
-
-          {/* Skill Levels */}
-          <div className="skills">
-            <div className="skill">
-              <span className="skill-name">English</span>
-              <span className="skill-level">Maths</span>
-              <div className="progress skill-english"></div>
-            </div>
-            <div className="skill">
-              <span className="skill-name">Html</span>
-              <span className="skill-level">CSS</span>
-              <div className="progress skill-yoruba"></div>
-            </div>
-          </div>
-
-          {/* Reminders */}
-          <div className="reminders">
-            <h4>Reminders</h4>
-            <ul>
-              <li><span className="time">4pm</span> Python test - Wednesday</li>
-              <li><span className="time">10am</span> Bootstrap test - Thursday</li>
-              <li><span className="time">2pm</span> React - Friday</li>
-            </ul>
-          </div>
-        </aside>
+        <button className="start-quiz-btn" onClick={handleStartQuiz}>Start New Quiz</button>
       </div>
     </div>
   );

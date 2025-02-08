@@ -1,0 +1,98 @@
+
+.maincontainer{
+    display: flex;
+    position: sticky;
+    top: 0;
+    left: 0;
+    flex-direction: column;
+    /* background: rgb(216, 243, 243); */
+    padding: 15px;
+    width: 100dvw;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    height: max-content;
+}
+
+p {
+    font-size: 16px;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 80%;
+    width: 80%;
+    text-wrap: wrap;
+  }
+  
+  .correct {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    max-width: 80%;
+    min-width: 80%;
+  }
+  
+  .incorrect {
+    color: #721c24;
+    background-color: #f8d7da;
+    max-width: 80%;
+    min-width: 80%;
+    border: 1px solid #f5c6cb;
+  }
+  
+  .explanation {
+    color: #000000;
+    background-color: #d1ecf1;
+    max-width: 80%;
+    min-width: 80%;
+    border: 1px solid #bee5eb;
+  }
+  
+  .inpuo{
+    width: 50%;
+    padding: .8rem;
+    margin: 1rem;
+    border-radius: 10px;
+    outline: none;
+    border: none;
+    padding-left: 20px;
+  }
+
+  .buttcon{
+    display: flex;
+    max-width: 80%;
+    min-width: 80%;
+    /* background: red; */
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .buttk{
+    display: flex;
+    width: 100px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px black solid;
+    transition: .2s ease-in-out;
+    cursor: pointer;
+    padding: 20px;
+    /* font-size: 10px; */
+  }
+
+  .buttk:hover{
+    scale: .98;
+  }
+
+  .exhold{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }

@@ -1,11 +1,12 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./../styles/login.css";
 
 const Login = () => {
   const [isRegister, setIsRegister] = useState(false);
   const [formData, setFormData] = useState({
-    name: "",
+    username: "", // Changed from 'name' to 'username' for consistency
     email: "",
     age: "",
     grade: "",
@@ -13,6 +14,7 @@ const Login = () => {
     confirmPassword: "",
   });
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -30,8 +32,15 @@ const Login = () => {
       const endpoint = isRegister
         ? "http://localhost:5000/register"
         : "http://localhost:5000/login";
+
       const { data } = await axios.post(endpoint, formData);
-      setMessage(data.message || "Success");
+
+      if (data.success) {
+        localStorage.setItem("user", JSON.stringify(data.user));
+        navigate("/dash"); // Redirect to Dashboard
+      } else {
+        setMessage(data.message || "An error occurred");
+      }
     } catch (error) {
       setMessage(error.response?.data?.message || "An error occurred");
     }
@@ -45,7 +54,7 @@ const Login = () => {
           <>
             <input
               type="text"
-              name="name"
+              name="username" // Changed to match backend
               placeholder="Full Name"
               onChange={handleChange}
               required

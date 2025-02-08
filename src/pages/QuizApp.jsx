@@ -1,10 +1,15 @@
 import React, { useState,useEffect } from "react";
 import Groq from "groq-sdk";
+import './../styles/qizapp.css';
+import Navbar from "../layouts/Navbar";
+import { useLocation ,useNavigate} from "react-router-dom";
 
 const groq = new Groq({
   apiKey: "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",
   dangerouslyAllowBrowser: true,
 });
+
+
 
 const QuizApp = () => {
   const [topic, setTopic] = useState("");
@@ -18,6 +23,32 @@ const QuizApp = () => {
   const [score, setScore] = useState(0); // New state to track correct answers
   const [showBreakReminder, setShowBreakReminder] = useState(false);
   const [quizStartTime, setQuizStartTime] = useState(null);
+
+ 
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+
+  // Fetch user details on component mount
+  useEffect(() => {
+    // First, check if user data was passed via navigation
+    let userData = location.state?.user;
+
+    // If not found, try retrieving it from localStorage
+    if (!userData) {
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        userData = JSON.parse(storedUser);
+      }
+    }
+
+    // If still no user data, redirect to login
+    if (!userData) {
+      navigate("/login");
+    } else {
+      setUser(userData);
+    }
+  }, [location, navigate]);
 
   useEffect(() => {
     if (quizStarted) {
@@ -39,18 +70,18 @@ const QuizApp = () => {
       setFeedback("⚠️ Please enter a valid topic!");
       return;
     }
-
+  
     if (retryCount > 5) {
       setFeedback("⚠️ Unable to find a unique question. Try a different topic.");
       return;
     }
-
+  
     setLoading(true);
     setFeedback("");
-
+  
     try {
       const uniqueID = Math.random().toString(36).substring(7);
-
+  
       const response = await groq.chat.completions.create({
         model: "gemma2-9b-it",
         messages: [
@@ -59,14 +90,14 @@ const QuizApp = () => {
             role: "user",
             content: `Create a fresh and unique multiple-choice quiz question for a ${grade} grade student on the topic: "${topic}". 
             Ensure the question difficulty aligns with ${grade} grade level.
-
+  
             - For 9th grade, keep questions basic and concept-driven.
             - For 10th grade, introduce slight complexity.
             - For 11th grade, focus on critical thinking.
             - For 12th grade, introduce real-world applications.
-
+  
             The output should be **unique each time** and use this identifier: ${uniqueID}.
-
+  
             **Format:**
             Question: <Your Question>
             A. <Option 1>
@@ -78,26 +109,26 @@ const QuizApp = () => {
           },
         ],
       });
-
+  
       if (response.choices?.length) {
         const responseText = response.choices[0].message.content;
         const lines = responseText.split("\n").map((line) => line.trim());
-
+  
         const questionText = lines.find((line) => line.startsWith("Question:"))?.replace("Question:", "").trim();
         const optionsArray = lines
           .filter((line) => /^[A-D]\.\s/.test(line))
           .map((line) => line.replace(/^[A-D]\.\s*/, "").trim());
-
+  
         const correctAnswerMatch = responseText.match(/Correct Answer:\s*([A-D])/);
         const explanationMatch = responseText.match(/Explanation:\s*(.*)/);
-
+  
         if (questionText && optionsArray.length === 4 && correctAnswerMatch && explanationMatch) {
           if (askedQuestions.has(questionText)) {
             console.warn("Duplicate question detected! Retrying...");
             fetchQuestion(retryCount + 1);
             return;
           }
-
+  
           const newQuestion = {
             text: questionText,
             options: optionsArray,
@@ -105,15 +136,17 @@ const QuizApp = () => {
             explanation: explanationMatch[1].trim(),
             selectedAnswer: null,
           };
-
+  
           setQuestions((prev) => [...prev, newQuestion]);
           setAskedQuestions((prev) => new Set(prev).add(questionText));
           setQuizStarted(true);
         } else {
-          setFeedback("⚠️ Unexpected response format from API.");
+          console.warn("Unexpected response format! Retrying...");
+          fetchQuestion(retryCount + 1);
         }
       } else {
-        setFeedback("⚠️ Unexpected response from API.");
+        console.warn("Unexpected response! Retrying...");
+        fetchQuestion(retryCount + 1);
       }
     } catch (error) {
       console.error("Error fetching question:", error);
@@ -122,6 +155,7 @@ const QuizApp = () => {
       setLoading(false);
     }
   };
+  
 
   const handleAnswerClick = (index, choice) => {
     setQuestions((prevQuestions) =>
@@ -140,9 +174,38 @@ const QuizApp = () => {
     setFeedback("📌 Quiz Ended.");
   };
 
+  const saveQuizData = async () => {
+    if (!user) return;
+  
+    try {
+      await fetch("http://localhost:5000/save-quiz", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: user.email,
+          topic,
+          correctAnswers: score,
+        }),
+      });
+    } catch (error) {
+      console.error("Error saving quiz data:", error);
+    }
+  };
+  
+  // Call when quiz ends
+  useEffect(() => {
+    if (quizEnded) {
+      saveQuizData();
+    }
+  }, [quizEnded]);
+
   return (
-    <div style={{ textAlign: "center", padding: "20px", maxWidth: "600px", margin: "auto", position: "relative" }}>
-      <h2>🧠 AI Quiz App</h2>
+    <div className="maincontainer">
+        
+      <h2>Wonder Learn</h2>
+      <h2>Welcome to the Quiz,{user?.email}!</h2>
 
       {showBreakReminder && (
         <div style={{
@@ -184,7 +247,7 @@ const QuizApp = () => {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="Enter quiz topic"
-            style={{ padding: "10px", marginBottom: "10px", width: "80%" }}
+            className="inpuo"
           />
           <button onClick={fetchQuestion} disabled={loading}>
             {loading ? "Loading..." : "Start Quiz"}
@@ -195,7 +258,7 @@ const QuizApp = () => {
       {quizStarted && !quizEnded && (
         <div>
           {questions.map((q, index) => (
-            <div key={index} style={{ marginBottom: "30px", textAlign: "left" }}>
+            <div key={index} style={{ marginBottom: "30px", textAlign: "center",marginbottom:"10px" }} >
               <h3>Q{index + 1}: {q.text}</h3>
 
               <div>
@@ -225,16 +288,19 @@ const QuizApp = () => {
                 })}
               </div>
 
-              {q.selectedAnswer && (
-                <p>
-                  {q.selectedAnswer === q.correctAnswer
-                    ? "✅ Correct!"
-                    : `❌ Incorrect. The correct answer is: ${q.correctAnswer}`}
-                </p>
-              )}
-              {q.selectedAnswer && q.explanation && (
-                <p>ℹ️ Explanation: {q.explanation}</p>
-              )}
+        <span className="exhold">
+        {q.selectedAnswer && (
+  <p className={q.selectedAnswer === q.correctAnswer ? "correct" : "incorrect"}>
+    {q.selectedAnswer === q.correctAnswer
+      ? "✅ Correct!"
+      : `❌ Incorrect. The correct answer is: ${q.correctAnswer}`}
+  </p>
+)}
+{q.selectedAnswer && q.explanation && (
+  <p className="explanation">ℹ️ Explanation: {q.explanation}</p>
+)}
+        </span>
+
             </div>
           ))}
         </div>
@@ -243,9 +309,9 @@ const QuizApp = () => {
       {feedback && <p>{feedback}</p>}
 
       {!quizEnded && quizStarted && (
-        <div style={{ marginTop: "20px" }}>
-          <button onClick={fetchQuestion}>Next Question</button>
-          <button onClick={endQuiz}>End Quiz</button>
+        <div style={{ marginTop: "20px" }} className="buttcon">
+          <button className="buttk" onClick={fetchQuestion}>Next Question</button>
+          <button className="buttk" onClick={endQuiz}>End Quiz</button>
         </div>
       )}
     </div>

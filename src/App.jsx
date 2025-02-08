@@ -19,7 +19,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Landing/>} />
-        <Route path="/login" element={<Login/>} />
+        <Route path="/login" element={<Login />} />
         {/* <Route path="/student" element={<Studentdashboard/> }/> */}
         <Route path="/teacher" element={<Teacherdashboard/> }/>
         <Route path="/mcq" element={<MCQs/> }/>
