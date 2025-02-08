@@ -22,7 +22,7 @@ const Dashboard = () => {
 
   const fetchUserData = async (email) => {
     try {
-      const response = await axios.post("http://localhost:5000/get-user", { email });
+      const response = await axios.post("https://hack-25-server.onrender.com/get-user", { email });
       if (response.data.success) {
         const userData = response.data.user;
         setQuizzes(userData.quizzes);

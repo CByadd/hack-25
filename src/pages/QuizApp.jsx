@@ -178,7 +178,7 @@ const QuizApp = () => {
     if (!user) return;
   
     try {
-      await fetch("http://localhost:5000/save-quiz", {
+      await fetch("https://hack-25-server.onrender.com/save-quiz", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

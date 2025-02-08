@@ -30,8 +30,8 @@ const Login = () => {
 
     try {
       const endpoint = isRegister
-        ? "http://localhost:5000/register"
-        : "http://localhost:5000/login";
+        ? "https://hack-25-server.onrender.com/register"
+        : "https://hack-25-server.onrender.com/login";
 
       const { data } = await axios.post(endpoint, formData);
 
