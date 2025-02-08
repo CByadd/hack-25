@@ -1,0 +1,87 @@
+* Leaderboard.css */
+.leaderboard {
+  font-family: Arial, sans-serif;
+  max-width: 1200px; /* Larger max-width for PC screens */
+  margin: 0 auto;
+  padding: 20px;  
+  width: 700px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.leaderboard h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 2.5rem; /* Larger font size for PC */
+}
+
+table {
+  width: 100%;
+  
+  margin-top: 20px;
+}
+
+th,
+td {
+  padding: 16px; /* Larger padding for PC */
+  text-align: center;
+  border-bottom: 4px solid #ddd;
+  /* border-right: 0.5px ridge black; */
+  font-size: 1.2rem; /* Larger font size for PC */
+  
+}
+
+th {
+  background-color: #4caf50;
+  width: 900px;
+  color: white;
+  font-size: 1.3rem; /* Larger font size for headers */
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+  .leaderboard {
+    padding: 10px;
+    max-width: 100%; /* Full width on mobile */
+  }
+
+  .leaderboard h1 {
+    font-size: 1.8rem; /* Smaller font size for mobile */
+  }
+
+  th,
+  td {
+    padding: 12px; /* Smaller padding for mobile */
+    font-size: 1rem; /* Smaller font size for mobile */
+  }
+
+  th {
+    font-size: 1.1rem; /* Smaller font size for headers on mobile */
+  }
+}
+
+/* Responsive Design for Very Small Screens (e.g., phones) */
+@media (max-width: 480px) {
+  .leaderboard h1 {
+    font-size: 1.5rem; /* Even smaller font size for very small screens */
+  }
+
+  th,
+  td {
+    padding: 8px; /* Even smaller padding for very small screens */
+    font-size: 0.9rem; /* Even smaller font size for very small screens */
+    border-right: 3px solid black;
+  }
+
+  th {
+    font-size: 1rem; /* Smaller font size for headers on very small screens */
+  }
+
+ 
+}

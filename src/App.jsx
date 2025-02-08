@@ -25,7 +25,7 @@ function App() {
         <Route path="/mcq" element={<MCQs/> }/>
         <Route path="/mcqsr" element={<Mcqsr/> }/>
         <Route path="/mcr" element={<QuizApp/> }/>
-        <Route path="/acheivment" element={<Acheivment/> }/>
+        <Route path="/ach" element={<Acheivment/> }/>
         <Route path="/dash" element={<Dashboard/> }/>
       </Routes>
     </Router>

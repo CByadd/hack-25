@@ -43,6 +43,12 @@ const Dashboard = () => {
     navigate("/mcr");
   };
 
+  const handleViewAchievements = () => {
+    if (user) {
+      navigate(`/ach?email=${user.email}`);
+    }
+  };
+
   const handleLogout = () => {
     localStorage.removeItem("user");
     navigate("/login");
@@ -82,7 +88,10 @@ const Dashboard = () => {
           </ul>
         </section>
 
-        <button className="start-quiz-btn" onClick={handleStartQuiz}>Start New Quiz</button>
+        <div className="dashboard-buttons">
+          <button className="start-quiz-btn" onClick={handleStartQuiz}>Start New Quiz</button>
+          <button className="achievement-btn" onClick={handleViewAchievements}>View Achievements</button>
+        </div>
       </div>
     </div>
   );
