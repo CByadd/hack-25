@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
-import "./Login.css"; // Import the CSS file
-
+import axios from "axios"; // Import the CSS file
+import './../styles/login.css';
 const Login = () => {
   const [isRegister, setIsRegister] = useState(false);
   const [formData, setFormData] = useState({
