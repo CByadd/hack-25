@@ -1,0 +1,154 @@
+/* Background */
+body {
+  background: url("./bg-image.jpg") no-repeat center center/cover;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.dashboard-container {
+  width: 90%;
+  max-width: 1200px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date {
+  color: #666;
+  font-size: 14px;
+}
+
+
+.banner {
+  background: #002f6c;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner-text {
+  max-width: 60%;
+}
+
+.banner-text h3 {
+  font-size: 24px;
+}
+
+.banner-text span {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+.banner-image img {
+  width: 150px;
+}
+
+
+.progress-section {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+
+.progress-bar {
+  height: 6px;
+  border-radius: 5px;
+  background: #ddd;
+  width: 50%;
+}
+
+.html { background: #ff4500; width: 18%; }
+.css { background: #ff6347; width: 10%; }
+.js { background: #ffa500; width: 35%; }
+.python { background: #4682b4; width: 10%; }
+.bootstrap { background: #00bfff; width: 45%; }
+.react { background: #32cd32; width: 45%; }
+
+
+.bar-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 80px;
+}
+
+.bar {
+  width: 10px;
+  background: #0065ff;
+  border-radius: 5px;
+}
+
+.mon { height: 50%; }
+.tue { height: 60%; }
+.wed { height: 40%; }
+.thu { height: 70%; }
+.fri { height: 90%; }
+.sat { height: 30%; }
+.sun { height: 50%; }
+
+
+.user-profile {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.profile-pic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #0065ff;
+}
+
+
+.skills {
+  margin-top: 20px;
+}
+
+.skill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress {
+  height: 6px;
+  border-radius: 5px;
+  width: 50%;
+}
+
+.skill-english { background: #0065ff; width: 50%; }
+.skill-yoruba { background: #32cd32; width: 70%; }
+
+
+.reminders {
+  margin-top: 20px;
+}
+
+.reminders ul {
+  list-style: none;
+  padding: 0;
+}
+
+.reminders li {
+  padding: 5px 0;
+}
+
+.time {
+  font-weight: bold;
+  color: #ff4500;
+}
