@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import './../styles/acheivment.css';
 
 const Achievement = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
   const loggedUserEmail = queryParams.get("email");
   const [students, setStudents] = useState([]);
@@ -37,6 +38,32 @@ const Achievement = () => {
 
   return (
     <div className="leaderboard">
+      <ul class="backgroundz">
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+</ul>
       <h1>Student Leaderboard</h1>
       
       <table>
@@ -52,27 +79,30 @@ const Achievement = () => {
             <React.Fragment key={student._id}>
               <tr className={student.email === loggedUserEmail ? "highlighted" : ""}>
                 <td>{index + 1}</td>
-                <td>{student.username}</td>
+                <td className="usrname">{student.username}</td>
                 <td>{student.dopecoins}</td>
               </tr>
 
               {/* Show additional performance details for the logged-in user */}
               {student.email === loggedUserEmail && userDetails && (
                 <tr className="expanded">
-                  <td colSpan="3">
+                  <td colSpan="3" className="excc">
                     <h3>Your Performance:</h3>
                     <ul>
                       {userDetails.user.quizzes.map((quiz, i) => (
                         <li key={i}>
-                          <strong>{quiz.topic}:</strong> {quiz.correctAnswers} correct answers
+                          <strong>{quiz.topic}:</strong> {quiz.correctAnswers} points
                         </li>
                       ))}
                     </ul>
                     {userDetails.weakestTopic && (
                       <p className="weakest">
-                        You can improve in: <strong>{userDetails.weakestTopic.topic}</strong>
+                        You should improve in <strong>{userDetails.weakestTopic.topic}</strong> for more Dopecoins.
                       </p>
                     )}
+                    <button className="quiz-btn" onClick={() => navigate("/mcr")}>
+                      Take a Quiz
+                    </button>
                   </td>
                 </tr>
               )}

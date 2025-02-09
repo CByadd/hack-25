@@ -60,6 +60,24 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-container">
+      <ul class="backgroundx">
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+</ul>
       <div className="dashboard-content">
         <header>
           <h2>Welcome, {user.username}!</h2>

@@ -13,7 +13,7 @@ const groq = new Groq({
 
 const QuizApp = () => {
   const [topic, setTopic] = useState("");
-  const [grade, setGrade] = useState("Type Your Academic Status..");
+  const [grade, setGrade] = useState("");
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -55,7 +55,7 @@ const QuizApp = () => {
       setQuizStartTime(Date.now());
       const timer = setTimeout(() => {
         setShowBreakReminder(true);
-      }, .1 * 60 * 1000); // 13 minutes
+      }, .4 * 60 * 1000); // 13 minutes
 
       return () => clearTimeout(timer);
     }
@@ -203,9 +203,27 @@ const QuizApp = () => {
 
   return (
     <div className="maincontainer">
+      <ul class="backgrounds">
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+   <li></li>
+</ul>
         
-      <h2>Wonder Learn</h2>
-      <h2>Welcome to the Quiz,{user?.email}!</h2>
+      <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1739069016/ggg-removebg-preview_npjaz4.png" alt="logo" className="logob"/>
+      <h2>Welcome,{user?.username}!</h2>
 
       {showBreakReminder && (
         <div style={{
@@ -215,7 +233,7 @@ const QuizApp = () => {
         }}>
           <div style={{ background: "white", padding: "20px", borderRadius: "10px", textAlign: "center" }}>
             <h3>⏳ Take a Break!</h3>
-            <p>You've been attending the quiz for over 13 minutes. It's time to take a short break. 🚶‍♂️</p>
+            <p>You've been attending the Test for over 40 minutes. It's time to take a short break. 🚶‍♂️</p>
             <button onClick={closeModal} style={{ padding: "10px", marginTop: "10px" }}>Okay</button>
           </div>
         </div>
@@ -233,8 +251,9 @@ const QuizApp = () => {
       <input
         type="text"
         value={grade}
+        className="acav"
         onChange={(e) => setGrade(e.target.value)}
-        placeholder="Enter your grade"
+        placeholder="Type Your Academic Status.."
         style={{ marginLeft: "10px", padding: "5px" }}
       />
     </label>
@@ -243,7 +262,7 @@ const QuizApp = () => {
       type="text"
       value={topic}
       onChange={(e) => setTopic(e.target.value)}
-      placeholder="Enter quiz topic"
+      placeholder="Enter Question topic"
       className="inpuo"
     />
     <button onClick={fetchQuestion} disabled={loading}>
@@ -254,10 +273,10 @@ const QuizApp = () => {
 
 
       {quizStarted && !quizEnded && (
-        <div>
+        <div className="quest">
           {questions.map((q, index) => (
             <div key={index} style={{ marginBottom: "30px", textAlign: "center",marginbottom:"10px" }} >
-              <h3>Q{index + 1}: {q.text}</h3>
+             <span className="questbo"> <h3>Q{index + 1}: {q.text}</h3></span>
 
               <div>
                 {q.options.map((option, optIndex) => {
