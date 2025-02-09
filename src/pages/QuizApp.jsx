@@ -24,7 +24,7 @@ const QuizApp = () => {
   const [score, setScore] = useState(0); 
   const [showBreakReminder, setShowBreakReminder] = useState(false);
   const [quizStartTime, setQuizStartTime] = useState(null);
-  const [countdown, setCountdown] = useState(.05 * 60);
+  const [countdown, setCountdown] = useState(.10 * 60);
  
   const location = useLocation();
   const navigate = useNavigate();
