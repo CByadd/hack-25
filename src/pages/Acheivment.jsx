@@ -41,7 +41,7 @@ const Achievement = () => {
     <div className="leaderboard">
       <span 
       className="arrow" 
-      onClick={() => navigate("/")} 
+      onClick={() => navigate("/dash")} 
       style={{ cursor: "pointer" }}
     >
       <FaArrowLeft />
