@@ -1,12 +1,19 @@
 .total{
-  background-color: #6868AE;
+  background: url("https://png.pngtree.com/background/20250106/original/pngtree-aesthetic-ocean-waves-a-captivating-texture-and-backdrop-picture-image_15198424.jpg");
   width: 100dvw;
   height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  
 }
-Main Container */
+
 .container {
   background: white;
   padding: 2rem;
@@ -16,7 +23,12 @@ Main Container */
   max-width: 400px;
   text-align: center;
   transition: 0.3s;
-
+  background: rgba( 255, 255, 255, 0.2 );
+  box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
+  backdrop-filter: blur( 14.5px );
+  -webkit-backdrop-filter: blur( 14.5px );
+  border-radius: 10px;
+  border: 1px solid rgba( 255, 255, 255, 0.18 );
 }
 
 /* Title */
@@ -139,15 +151,7 @@ h2 {
   
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-  }
+
   
   .container {
     background: white;
@@ -156,11 +160,17 @@ body {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     width: 400px;
     text-align: center;
+    background: rgba( 255, 255, 255, 0.2 );
+box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
+backdrop-filter: blur( 14.5px );
+-webkit-backdrop-filter: blur( 14.5px );
+border-radius: 10px;
+border: 1px solid rgba( 255, 255, 255, 0.18 );
   }
   
   h2 {
     margin-bottom: 1rem;
-    color: #333;
+    color: #000000;
   }
   
   .form {

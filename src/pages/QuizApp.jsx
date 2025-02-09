@@ -13,7 +13,7 @@ const groq = new Groq({
 
 const QuizApp = () => {
   const [topic, setTopic] = useState("");
-  const [grade, setGrade] = useState("9th");
+  const [grade, setGrade] = useState("Type Your Academic Status..");
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -227,33 +227,31 @@ const QuizApp = () => {
       </div>
 
       {!quizStarted && !quizEnded && (
-        <>
-          <label style={{ display: "block", marginBottom: "10px" }}>
-            Select Grade:
-            <select
-              value={grade}
-              onChange={(e) => setGrade(e.target.value)}
-              style={{ marginLeft: "10px", padding: "5px" }}
-            >
-              <option value="9th">9th</option>
-              <option value="10th">10th</option>
-              <option value="11th">11th</option>
-              <option value="12th">12th</option>
-            </select>
-          </label>
+  <>
+    <label style={{ display: "block", marginBottom: "10px" }}>
+      Enter Grade:
+      <input
+        type="text"
+        value={grade}
+        onChange={(e) => setGrade(e.target.value)}
+        placeholder="Enter your grade"
+        style={{ marginLeft: "10px", padding: "5px" }}
+      />
+    </label>
 
-          <input
-            type="text"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder="Enter quiz topic"
-            className="inpuo"
-          />
-          <button onClick={fetchQuestion} disabled={loading}>
-            {loading ? "Loading..." : "Start Quiz"}
-          </button>
-        </>
-      )}
+    <input
+      type="text"
+      value={topic}
+      onChange={(e) => setTopic(e.target.value)}
+      placeholder="Enter quiz topic"
+      className="inpuo"
+    />
+    <button onClick={fetchQuestion} disabled={loading}>
+      {loading ? "Loading..." : "Start Quiz"}
+    </button>
+  </>
+)}
+
 
       {quizStarted && !quizEnded && (
         <div>

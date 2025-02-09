@@ -69,14 +69,14 @@ const Login = () => {
               required
               className="input"
             />
-            <input
+            {/* <input
               type="text"
               name="grade"
               placeholder="Grade"
               onChange={handleChange}
               required
               className="input"
-            />
+            /> */}
           </>
         )}
         <input
