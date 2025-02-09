@@ -79,7 +79,7 @@
     display: none;
   }
   
-  /* Responsive Navbar */
+ 
   @media (max-width: 768px) {
     .nav-links {
       position: absolute;
