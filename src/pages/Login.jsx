@@ -47,7 +47,8 @@ const Login = () => {
   };
 
   return (
-    <div className="container">
+   <div className="total">
+     <div className="container">
       <h2>{isRegister ? "Register" : "Login"}</h2>
       <form onSubmit={handleSubmit} className="form">
         {isRegister && (
@@ -120,6 +121,7 @@ const Login = () => {
         </button>
       </p>
     </div>
+   </div>
   );
 };
 
