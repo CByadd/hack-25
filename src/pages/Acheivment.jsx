@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import './../styles/acheivment.css';
+import { FaArrowLeft } from "react-icons/fa6";
 
 const Achievement = () => {
   const location = useLocation();
@@ -38,6 +39,13 @@ const Achievement = () => {
 
   return (
     <div className="leaderboard">
+      <span 
+      className="arrow" 
+      onClick={() => navigate("/")} // Replace with your target route
+      style={{ cursor: "pointer" }}
+    >
+      <FaArrowLeft />
+    </span>
       <ul class="backgroundz">
    <li></li>
    <li></li>

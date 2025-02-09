@@ -20,3 +20,20 @@
     overflow-x: hidden;
   }
   
+  .arrow{
+    display: flex;
+    position: absolute;
+    padding: 1.2rem;
+    background: white;
+    top: -5%;
+    left: 1%;
+    font-size:1.2rem ;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s ease-in-out;
+    color: white;
+}
+
+.arrow:hover{
+  scale: .98;
+}

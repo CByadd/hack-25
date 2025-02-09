@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./../styles/login.css";
+import { FaArrowLeft } from "react-icons/fa6";
 
 const Login = () => {
   const [isRegister, setIsRegister] = useState(false);
@@ -48,6 +49,13 @@ const Login = () => {
 
   return (
    <div className="total">
+    <span 
+          className="arrow" 
+          onClick={() => navigate("/")} // Replace with your target route
+          style={{ cursor: "pointer" }}
+        >
+          <FaArrowLeft />
+        </span>
      <div className="container">
       <h2>{isRegister ? "Register" : "Login"}</h2>
       <form onSubmit={handleSubmit} className="form">

@@ -20,7 +20,7 @@
   background: rgba(155, 155, 155, 0.26);
   padding: 20px;
   border-radius: 10px;
-  width: 60%;
+  width: 80%;
   /* backdrop-filter: blur(10px); */
   /* box-shadow: 0 0 15px rgba(255, 255, 255, 0.2); */
   color: white;
@@ -30,6 +30,8 @@ backdrop-filter: blur( 12.5px );
 -webkit-backdrop-filter: blur( 12.5px );
 border-radius: 10px;
 border: 1px solid rgba( 255, 255, 255, 0.18 );
+position: absolute;
+top: 5rem;
 }
 
 .dashboard-content h2{

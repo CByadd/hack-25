@@ -7,7 +7,10 @@
 /* Layout of the landing page */
 .landing-page {
   display: flex;
-  height: 100vh;
+  height: 100dvh;
+  width: 100dvw;
+  overflow: hidden;
+
 }
 
 /* Left section with the image */
@@ -15,6 +18,8 @@
   flex: 1;
   display: flex;
   background-color: #3498db;
+  position: absolute;
+  width: 100dvw;
 }
 
 .landing-image {
@@ -23,6 +28,12 @@
   object-fit: cover;
   max-width: 100%;
   border-radius: 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100dvh;
+  width: 100dvw;
+  z-index: -2;
 }
 
 /* Right section with the content */
@@ -31,24 +42,36 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #fff;
+  /* background-color: #fff; */
   padding: 20px;
+  position: absolute;
+  height: 100dvh;
+  width: 650px;
+  right: 0;
+  top: 0;
+  background: rgb(255,255,255);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.5018382352941176) 50%);
+color: white;
 }
 
 .content {
   text-align: center;
   max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .content h1 {
   font-size: 2.5rem;
-  color: #333;
+  color: #ffffff;
   margin-bottom: 1rem;
 }
 
 .content p {
   font-size: 1.2rem;
-  color: #555;
+  color: #ffffff;
   margin-bottom: 2rem;
 }
 

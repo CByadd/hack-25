@@ -3,6 +3,7 @@ import Groq from "groq-sdk";
 import './../styles/qizapp.css';
 import Navbar from "../layouts/Navbar";
 import { useLocation ,useNavigate} from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa6";
 
 const groq = new Groq({
   apiKey: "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",
@@ -23,7 +24,7 @@ const QuizApp = () => {
   const [score, setScore] = useState(0); // New state to track correct answers
   const [showBreakReminder, setShowBreakReminder] = useState(false);
   const [quizStartTime, setQuizStartTime] = useState(null);
-
+  const [countdown, setCountdown] = useState(.05 * 60);
  
   const location = useLocation();
   const navigate = useNavigate();
@@ -55,7 +56,43 @@ const QuizApp = () => {
       setQuizStartTime(Date.now());
       const timer = setTimeout(() => {
         setShowBreakReminder(true);
-      }, .4 * 60 * 1000); // 13 minutes
+      }, .04 * 60 * 1000); // 40 minutes
+
+      return () => clearTimeout(timer);
+    }
+  }, [quizStarted]);
+
+  useEffect(() => {
+    let countdownTimer;
+    if (showBreakReminder) {
+      countdownTimer = setInterval(() => {
+        setCountdown((prev) => {
+          if (prev <= 1) {
+            clearInterval(countdownTimer);
+            closeModal();
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(countdownTimer);
+  }, [showBreakReminder]);
+
+ 
+
+  const formatTime = (seconds) => {
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${minutes}:${secs < 10 ? "0" : ""}${secs}`;
+  };
+
+  useEffect(() => {
+    if (quizStarted) {
+      setQuizStartTime(Date.now());
+      const timer = setTimeout(() => {
+        setShowBreakReminder(true);
+      }, .03 * 60 * 1000); // 13 minutes
 
       return () => clearTimeout(timer);
     }
@@ -221,20 +258,51 @@ const QuizApp = () => {
    <li></li>
    <li></li>
 </ul>
+
+<span 
+      className="arrow" 
+      onClick={() => navigate("/dash")} // Replace with your target route
+      style={{ cursor: "pointer" }}
+    >
+      <FaArrowLeft />
+    </span>
         
       <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1739069016/ggg-removebg-preview_npjaz4.png" alt="logo" className="logob"/>
       <h2>Welcome,{user?.username}!</h2>
 
       {showBreakReminder && (
-        <div style={{
-          position: "fixed", top: 0, left: 0, width: "100%", height: "100%",
-          backgroundColor: "rgba(0, 0, 0, 0.5)", display: "flex",
-          justifyContent: "center", alignItems: "center"
-        }}>
-          <div style={{ background: "white", padding: "20px", borderRadius: "10px", textAlign: "center" }}>
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <div
+            className="modall"
+            style={{
+              background: "white",
+              padding: "20px",
+              borderRadius: "10px",
+              textAlign: "center",
+            }}
+          >
             <h3>⏳ Take a Break!</h3>
-            <p>You've been attending the Test for over 40 minutes. It's time to take a short break. 🚶‍♂️</p>
-            <button onClick={closeModal} style={{ padding: "10px", marginTop: "10px" }}>Okay</button>
+          
+            <p>
+              You've been attending the test for over 40 minutes. It's time to
+              take a short break. 🚶‍♂️
+            </p>
+            <h4>
+              Break Time Remaining:
+            </h4>
+            <strong>{formatTime(countdown)}</strong>
           </div>
         </div>
       )}

@@ -284,3 +284,15 @@ h3{
   width: 80%;
   margin-bottom: 1rem;
 }
+
+.modall{
+  text-align: center;
+  display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background: red;
+}
+.modall h3{
+  color: black;
+}

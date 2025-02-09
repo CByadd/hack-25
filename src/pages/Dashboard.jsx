@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./../styles/Dashboard.css";
+import { FaArrowLeft } from "react-icons/fa6";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -60,6 +61,13 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-container">
+      <span 
+      className="arrow" 
+      onClick={() => navigate("/")} // Replace with your target route
+      style={{ cursor: "pointer" }}
+    >
+      <FaArrowLeft />
+    </span>
       <ul class="backgroundx">
    <li></li>
    <li></li>
