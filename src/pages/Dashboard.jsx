@@ -28,11 +28,11 @@ const Dashboard = () => {
         const userData = response.data.user;
         setQuizzes(userData.quizzes);
 
-        // Calculate Dopecoins (1 correct answer = 10 Dopecoins)
+       
         const totalCoins = userData.quizzes.reduce((sum, quiz) => sum + quiz.correctAnswers * 10, 0);
         setDopeCoins(totalCoins);
 
-        // Store full user details in localStorage for the QuizApp
+        
         localStorage.setItem("user", JSON.stringify(userData));
       }
     } catch (error) {
@@ -63,7 +63,7 @@ const Dashboard = () => {
     <div className="dashboard-container">
       <span 
       className="arrow" 
-      onClick={() => navigate("/")} // Replace with your target route
+      onClick={() => navigate("/")} 
       style={{ cursor: "pointer" }}
     >
       <FaArrowLeft />

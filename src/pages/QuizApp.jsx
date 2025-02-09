@@ -21,7 +21,7 @@ const QuizApp = () => {
   const [quizEnded, setQuizEnded] = useState(false);
   const [quizStarted, setQuizStarted] = useState(false);
   const [askedQuestions, setAskedQuestions] = useState(new Set());
-  const [score, setScore] = useState(0); // New state to track correct answers
+  const [score, setScore] = useState(0); 
   const [showBreakReminder, setShowBreakReminder] = useState(false);
   const [quizStartTime, setQuizStartTime] = useState(null);
   const [countdown, setCountdown] = useState(.05 * 60);
@@ -30,12 +30,12 @@ const QuizApp = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
-  // Fetch user details on component mount
+  
   useEffect(() => {
-    // First, check if user data was passed via navigation
+  
     let userData = location.state?.user;
 
-    // If not found, try retrieving it from localStorage
+  
     if (!userData) {
       const storedUser = localStorage.getItem("user");
       if (storedUser) {
@@ -43,7 +43,7 @@ const QuizApp = () => {
       }
     }
 
-    // If still no user data, redirect to login
+    
     if (!userData) {
       navigate("/login");
     } else {
@@ -56,7 +56,7 @@ const QuizApp = () => {
       setQuizStartTime(Date.now());
       const timer = setTimeout(() => {
         setShowBreakReminder(true);
-      }, .04 * 60 * 1000); // 40 minutes
+      }, .04 * 60 * 1000); 
 
       return () => clearTimeout(timer);
     }
@@ -92,7 +92,7 @@ const QuizApp = () => {
       setQuizStartTime(Date.now());
       const timer = setTimeout(() => {
         setShowBreakReminder(true);
-      }, .03 * 60 * 1000); // 13 minutes
+      }, .03 * 60 * 1000); 
 
       return () => clearTimeout(timer);
     }
@@ -100,7 +100,7 @@ const QuizApp = () => {
 
   const closeModal = () => {
     setShowBreakReminder(false);
-    setQuizStartTime(Date.now()); // Reset the timer when dismissed
+    setQuizStartTime(Date.now()); 
   };
   const fetchQuestion = async (retryCount = 0) => {
     if (!topic.trim()) {
@@ -261,7 +261,7 @@ const QuizApp = () => {
 
 <span 
       className="arrow" 
-      onClick={() => navigate("/dash")} // Replace with your target route
+      onClick={() => navigate("/dash")} 
       style={{ cursor: "pointer" }}
     >
       <FaArrowLeft />
@@ -307,7 +307,7 @@ const QuizApp = () => {
         </div>
       )}
 
-      {/* Score Display in the top-right corner */}
+      
       <div style={{ position: "absolute", top: "10px", right: "10px", backgroundColor: "#f0f0f0", padding: "10px", borderRadius: "5px", fontSize: "16px" }}>
         ✅ {score} / {questions.length} Correct
       </div>

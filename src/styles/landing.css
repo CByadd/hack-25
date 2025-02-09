@@ -1,10 +1,4 @@
-/* Resetting some default styles */
 
-
-/* Body and background */
-
-
-/* Layout of the landing page */
 .landing-page {
   display: flex;
   height: 100dvh;
@@ -13,7 +7,7 @@
 
 }
 
-/* Left section with the image */
+
 .left-section {
   flex: 1;
   display: flex;
@@ -36,7 +30,7 @@
   z-index: -2;
 }
 
-/* Right section with the content */
+
 .right-section {
   flex: 1;
   display: flex;
@@ -91,7 +85,7 @@ color: white;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* Login button styles */
+
 .login-btn {
   background-color: #2ecc71;
   color: #fff;
@@ -103,7 +97,7 @@ color: white;
   box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Register button styles */
+
 .register-btn {
   background-color: #e67e22;
   color: #fff;
@@ -115,7 +109,6 @@ color: white;
   box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* 🌟 Responsive Design - Full Screen Image with Black Shade */
 @media screen and (max-width: 768px) {
   .body {
     overflow: hidden;
@@ -142,7 +135,7 @@ color: white;
     border-radius: 0;
   }
 
-  /* Black Overlay for Better Readability */
+ 
   .left-section::before {
     content: "";
     position: absolute;
@@ -150,10 +143,10 @@ color: white;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7); /* Black overlay */
+    background: rgba(0, 0, 0, 0.7); 
   }
 
-  /* Center Content on Image */
+  
   .right-section {
     position: relative;
     flex: none;

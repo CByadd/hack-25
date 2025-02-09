@@ -31,19 +31,19 @@
   border: 1px solid rgba( 255, 255, 255, 0.18 );
 }
 
-/* Title */
+
 h2 {
   margin-bottom: 1rem;
   color: #333;
 }
 
-/* Form Layout */
+
 .form {
   display: flex;
   flex-direction: column;
 }
 
-/* Input Fields */
+
 .input {
   padding: 12px;
   margin: 5px 0;
@@ -60,7 +60,7 @@ h2 {
   box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
 }
 
-/* Button */
+
 .btn {
   background: #007bff;
   color: white;
@@ -78,14 +78,13 @@ h2 {
   background: #0056b3;
 }
 
-/* Error/Success Messages */
+
 .message {
   margin-top: 10px;
   font-size: 14px;
   color: red;
 }
 
-/* Toggle between Login/Register */
 .toggle-text {
   margin-top: 15px;
   font-size: 14px;
@@ -104,14 +103,14 @@ h2 {
   text-decoration: underline;
 }
 
-/* 🌟 Responsive Design - Remove Box on Mobile */
+
 @media screen and (max-width: 600px) {
   .container {
     width: 100%;
     max-width: 90%;
-    box-shadow: none; /* Removes box shadow */
-    border-radius: 0; /* Removes rounded corners */
-    background: none; /* Removes white background */
+    box-shadow: none; 
+    border-radius: 0; 
+    background: none; 
     margin-left: 1.5rem;
     /* height: 100dvh; */
     overflow: hidden;

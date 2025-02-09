@@ -7,7 +7,7 @@ import { FaArrowLeft } from "react-icons/fa6";
 const Login = () => {
   const [isRegister, setIsRegister] = useState(false);
   const [formData, setFormData] = useState({
-    username: "", // Changed from 'name' to 'username' for consistency
+    username: "", 
     email: "",
     age: "",
     grade: "",
@@ -38,7 +38,7 @@ const Login = () => {
 
       if (data.success) {
         localStorage.setItem("user", JSON.stringify(data.user));
-        navigate("/dash"); // Redirect to Dashboard
+        navigate("/dash"); 
       } else {
         setMessage(data.message || "An error occurred");
       }
@@ -51,7 +51,7 @@ const Login = () => {
    <div className="total">
     <span 
           className="arrow" 
-          onClick={() => navigate("/")} // Replace with your target route
+          onClick={() => navigate("/")} 
           style={{ cursor: "pointer" }}
         >
           <FaArrowLeft />
@@ -63,7 +63,7 @@ const Login = () => {
           <>
             <input
               type="text"
-              name="username" // Changed to match backend
+              name="username"
               placeholder="Full Name"
               onChange={handleChange}
               required
@@ -77,14 +77,7 @@ const Login = () => {
               required
               className="input"
             />
-            {/* <input
-              type="text"
-              name="grade"
-              placeholder="Grade"
-              onChange={handleChange}
-              required
-              className="input"
-            /> */}
+            
           </>
         )}
         <input

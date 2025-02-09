@@ -1,4 +1,4 @@
-/* General Styling */
+
 .leaderboard {
   font-family: 'Poppins', sans-serif;
   width: 100dvw;
@@ -15,7 +15,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2); */
 }
 
-/* Title */
+
 h1 {
   text-align: center;
   color: #ffffff;
@@ -31,7 +31,7 @@ h1 {
   border: 2px solid black;
 }
 
-/* Table Styling */
+
 table {
   width: 100%;
   /* border-collapse: collapse; */
@@ -71,7 +71,7 @@ border: 1px solid rgba( 255, 255, 255, 0.18 );
 
 
 
-/* Highlight Logged User */
+
 tr.highlighted {
   background: linear-gradient(135deg, #ffd700, #ffea00);
   color: black;
@@ -109,7 +109,7 @@ tr.highlighted {
   text-transform: uppercase;
 }
 
-/* Responsive Design */
+
 @media (max-width: 768px) {
   .leaderboard {
     padding: 20px;
@@ -182,7 +182,7 @@ td ul li{
   transform: scale(0) rotate(0deg) translate(-50%, -50%);
   animation: cube 5s ease-in forwards infinite;
 }
-undefined
+
 .backgroundz li:nth-child(0) {
   animation-delay: 0s;
   left: 57vw;
