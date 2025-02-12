@@ -2,9 +2,9 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { useState } from 'react';
 import './App.css';
 import Landing from './pages/landing';
-import Login from './pages/login';
+// import Login from './pages/login';
 // import Studentdashboard from './pages/studentdashboard';
-
+import Login from './pages/Login';
 import QuizApp from './pages/QuizApp';
 import Acheivment from './pages/Acheivment';
 import Dashboard from './pages/Dashboard';
