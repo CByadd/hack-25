@@ -23,22 +23,35 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+  
     if (isRegister && formData.password !== formData.confirmPassword) {
       setMessage("Passwords do not match!");
       return;
     }
-
+  
     try {
       const endpoint = isRegister
         ? "https://hack-25-server.onrender.com/register"
         : "https://hack-25-server.onrender.com/login";
-
+  
       const { data } = await axios.post(endpoint, formData);
-
+  
       if (data.success) {
-        localStorage.setItem("user", JSON.stringify(data.user));
-        navigate("/dash"); 
+        if (isRegister) {
+          setMessage("Registration successful! Please login.");
+          setIsRegister(false);  // Switch back to login mode
+          setFormData({          // Clear the form
+            username: "",
+            email: "",
+            age: "",
+            grade: "",
+            password: "",
+            confirmPassword: "",
+          });
+        } else {
+          localStorage.setItem("user", JSON.stringify(data.user));
+          navigate("/dash"); 
+        }
       } else {
         setMessage(data.message || "An error occurred");
       }
@@ -46,6 +59,7 @@ const Login = () => {
       setMessage(error.response?.data?.message || "An error occurred");
     }
   };
+  
 
   return (
    <div className="total">
