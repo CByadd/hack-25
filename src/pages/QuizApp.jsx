@@ -308,7 +308,7 @@ const QuizApp = () => {
       )}
 
       
-      <div style={{ position: "absolute", top: "10px", right: "10px", backgroundColor: "#f0f0f0", padding: "10px", borderRadius: "5px", fontSize: "16px" }}>
+      <div style={{ position: "absolute", top: "-25px", right: "10px", backgroundColor: "#f0f0f0", padding: "10px", borderRadius: "5px", fontSize: "16px" }}>
         ✅ {score} / {questions.length} Correct
       </div>
 
